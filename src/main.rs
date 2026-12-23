@@ -46,21 +46,9 @@ fn main() -> Result<(), Error> {
     env_logger::Builder::from_env(env).init();
 
     // Convert "-" to None for stdin/stdout
-    let input = opt.input.and_then(|p| {
-        if p.to_str() == Some("-") {
-            None
-        } else {
-            Some(p)
-        }
-    });
+    let input = opt.input.filter(|p| p.to_str() != Some("-"));
 
-    let output = opt.output.and_then(|p| {
-        if p.to_str() == Some("-") {
-            None
-        } else {
-            Some(p)
-        }
-    });
+    let output = opt.output.filter(|p| p.to_str() != Some("-"));
 
     match revtag(input, output, opt.rev, opt.revcomp, opt.threads) {
         Ok(exit_code) => process::exit(exit_code),
