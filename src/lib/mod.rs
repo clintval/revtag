@@ -244,7 +244,7 @@ mod tests {
     #[test]
     fn test_reverse_u8_array() {
         let mut record = create_test_record();
-        let values = vec![10u8, 20, 30, 40, 50];
+        let values = [10u8, 20, 30, 40, 50];
         record
             .push_aux(b"QT", Aux::ArrayU8((&values[..]).into()))
             .unwrap();
@@ -262,7 +262,7 @@ mod tests {
     #[test]
     fn test_reverse_u16_array() {
         let mut record = create_test_record();
-        let values = vec![100u16, 200, 300];
+        let values = [100u16, 200, 300];
         record
             .push_aux(b"AB", Aux::ArrayU16((&values[..]).into()))
             .unwrap();
@@ -280,7 +280,7 @@ mod tests {
     #[test]
     fn test_reverse_u32_array() {
         let mut record = create_test_record();
-        let values = vec![1000u32, 2000, 3000];
+        let values = [1000u32, 2000, 3000];
         record
             .push_aux(b"CD", Aux::ArrayU32((&values[..]).into()))
             .unwrap();
@@ -298,7 +298,7 @@ mod tests {
     #[test]
     fn test_reverse_i8_array() {
         let mut record = create_test_record();
-        let values = vec![-10i8, -5, 0, 5, 10];
+        let values = [-10i8, -5, 0, 5, 10];
         record
             .push_aux(b"EF", Aux::ArrayI8((&values[..]).into()))
             .unwrap();
@@ -316,7 +316,7 @@ mod tests {
     #[test]
     fn test_reverse_i16_array() {
         let mut record = create_test_record();
-        let values = vec![-100i16, 0, 100];
+        let values = [-100i16, 0, 100];
         record
             .push_aux(b"GH", Aux::ArrayI16((&values[..]).into()))
             .unwrap();
@@ -334,7 +334,7 @@ mod tests {
     #[test]
     fn test_reverse_i32_array() {
         let mut record = create_test_record();
-        let values = vec![-1000i32, 0, 1000];
+        let values = [-1000i32, 0, 1000];
         record
             .push_aux(b"IJ", Aux::ArrayI32((&values[..]).into()))
             .unwrap();
@@ -352,7 +352,7 @@ mod tests {
     #[test]
     fn test_reverse_float_array() {
         let mut record = create_test_record();
-        let values = vec![1.5f32, 2.5, 3.5];
+        let values = [1.5f32, 2.5, 3.5];
         record
             .push_aux(b"KL", Aux::ArrayFloat((&values[..]).into()))
             .unwrap();
@@ -620,7 +620,7 @@ mod tests {
     fn test_validate_tags_happy_path() {
         let tags = vec!["QT".to_string(), "BC".to_string()];
         let validated = validate_tags(&tags).expect("expected Ok for valid tags");
-        assert_eq!(validated, vec!([b'Q', b'T'], [b'B', b'C']));
+        assert_eq!(validated, vec!(*b"QT", *b"BC"));
     }
 
     #[test]
